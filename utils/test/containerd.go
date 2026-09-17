@@ -52,7 +52,7 @@ func RunContainerdEnv(testDir, defaultNamespace, cniBinDir, cniConfDir string) *
 	gomega.Expect(err).NotTo(gomega.HaveOccurred())
 
 	go func() {
-		err = command.App().RunContext(ctx, []string{
+		err = command.App().Run(ctx, []string{
 			"",
 			"--address", sock,
 			"--config", configPath,

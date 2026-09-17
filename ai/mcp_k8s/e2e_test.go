@@ -26,8 +26,7 @@ import (
 )
 
 const (
-	ollamaModel       = "tinyllama:latest" // Smallest available model (~637MB)
-	cachedOllamaImage = "ollama-with-model-tinyllama:latest"
+	ollamaModel = "tinyllama:latest" // Smallest available model (~637MB)
 
 	testPodName   = "test-pod"
 	testNamespace = "default"
@@ -68,12 +67,10 @@ var _ = Describe("MCP K8S Interaction with LLM", func() {
 		By("Creating a test pod in the default namespace")
 
 		testPod := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      testPodName,
-				Namespace: testNamespace,
-				Labels: map[string]string{
-					"app": "test",
-				},
+			Name:      testPodName,
+			Namespace: testNamespace,
+			Labels: map[string]string{
+				"app": "test",
 			},
 			Spec: corev1.PodSpec{
 				Containers: []corev1.Container{
@@ -123,9 +120,7 @@ var _ = Describe("MCP K8S Interaction with LLM", func() {
 		})
 
 		initRequest := mcp.InitializeRequest{
-			Request: mcp.Request{
-				Method: "initialize",
-			},
+			Method: "initialize",
 			Params: mcp.InitializeParams{
 				ProtocolVersion: mcp.LATEST_PROTOCOL_VERSION,
 				ClientInfo: mcp.Implementation{
@@ -199,9 +194,7 @@ You MUST not include any other text, only the JSON object.`, toolDescriptions)
 		Expect(toolCall.Name).To(Equal("k8s_list_pods"))
 
 		toolRequest := mcp.CallToolRequest{
-			Request: mcp.Request{
-				Method: "tools/call",
-			},
+			Method: "tools/call",
 			Params: mcp.CallToolParams{
 				Name:      toolCall.Name,
 				Arguments: toolCall.Arguments,
